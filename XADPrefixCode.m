@@ -70,6 +70,7 @@ int CSInputNextSymbolUsingCode(CSInputBuffer *buf,XADPrefixCode *code)
 {
     if (!code) [NSException raise:XADInvalidPrefixCodeException format:@"Invalid prefix code"];
 	if(!code->table1) [code _makeTable];
+	if(!code->table1) [NSException raise:XADInvalidPrefixCodeException format:@"Invalid prefix code"];
 
 	int bits=CSInputPeekBitString(buf,code->tablesize);
 
@@ -99,6 +100,7 @@ int CSInputNextSymbolUsingCode(CSInputBuffer *buf,XADPrefixCode *code)
 int CSInputNextSymbolUsingCodeLE(CSInputBuffer *buf,XADPrefixCode *code)
 {
 	if(!code->table2) [code _makeTableLE];
+	if(!code->table2) [NSException raise:XADInvalidPrefixCodeException format:@"Invalid prefix code"];
 
 	int bits=CSInputPeekBitStringLE(buf,code->tablesize);
 
@@ -432,6 +434,7 @@ static void MakeTableLE(XADPrefixCode *code,int node,XADCodeTableEntry *table,in
 	else tablesize=maxlength;
 
 	table1=malloc(sizeof(XADCodeTableEntry)*(1<<tablesize));
+	if(!table1) [NSException raise:XADInvalidPrefixCodeException format:@"Failed to allocate prefix code table"];
 
 	MakeTable(self,0,table1,0,tablesize);
 }
@@ -445,6 +448,7 @@ static void MakeTableLE(XADPrefixCode *code,int node,XADCodeTableEntry *table,in
 	else tablesize=maxlength;
 
 	table2=malloc(sizeof(XADCodeTableEntry)*(1<<tablesize));
+	if(!table2) [NSException raise:XADInvalidPrefixCodeException format:@"Failed to allocate prefix code table"];
 
 	MakeTableLE(self,0,table2,0,tablesize);
 }
